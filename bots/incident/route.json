@@ -1,0 +1,23 @@
+{
+  "priority": 10,
+  "precheck": "<path-to-orca-setup>/bin/net-gate <code-host> <monitoring-host>",
+  "deliver": {
+    "automation": "<automation-id>",
+    "inbox": "memory/incident-inbox.jsonl",
+    "delaySeconds": 2
+  },
+  "sources": {
+    "slack": {
+      "question": "Does it report that something is broken, failing, down or erroring on production, or that customers are affected?",
+      "prefilter": "\\b(prod|production|incident|outage)\\b"
+    },
+    "jira": {
+      "question": "Is the ticket a bug on production: something broken, failing or erroring there, or customers affected? Bugs seen only on dev, staging or in QA are no.",
+      "prefilter": "\\b(prod|production|incident|outage|hotfix)\\b",
+      "deliver": {
+        "automation": "<jira-automation-id>",
+        "inbox": "memory/jira-inbox.jsonl"
+      }
+    }
+  }
+}

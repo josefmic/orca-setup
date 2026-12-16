@@ -1,0 +1,22 @@
+{
+  "priority": 50,
+  "precheck": "<path-to-orca-setup>/bin/net-gate <code-host>",
+  "deliver": {
+    "automation": "<automation-id>",
+    "inbox": "memory/slack-inbox.jsonl",
+    "delaySeconds": 15
+  },
+  "sources": {
+    "slack": {
+      "question": "Is it about a <PROJECT> ticket: its state, specification, acceptance, scope, release, or who works on it?",
+      "prefilter": "\\b<PROJECT>-\\d+"
+    },
+    "jira": {
+      "question": "Is the ticket implementable development work: a feature, change or bug fix defined well enough to build?",
+      "deliver": {
+        "automation": "<jira-automation-id>",
+        "inbox": "memory/jira-inbox.jsonl"
+      }
+    }
+  }
+}

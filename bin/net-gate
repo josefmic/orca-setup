@@ -1,0 +1,10 @@
+#!/bin/sh
+[ $# -gt 0 ] || { echo "usage: net-gate <host|url>..." >&2; exit 2; }
+
+for target in "$@"; do
+  case $target in
+    *://*) url=$target ;;
+    *) url=https://$target ;;
+  esac
+  curl -sk -o /dev/null --connect-timeout 3 --max-time 10 "$url" || exit 1
+done

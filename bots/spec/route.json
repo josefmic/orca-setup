@@ -1,0 +1,13 @@
+{
+  "priority": 40,
+  "deliver": {
+    "automation": "<automation-id>",
+    "inbox": "memory/jira-inbox.jsonl",
+    "delaySeconds": 15
+  },
+  "sources": {
+    "jira": {
+      "question": "Is the ticket itself spec work? Yes only when its summary or description asks to evaluate, consider, compare, analyse or decide something (\"X vs Y\"), or its description is empty or too vague to build. Ordinary features, improvements and bug fixes with a clear description are no, whatever the change is."
+    }
+  }
+}

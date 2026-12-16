@@ -1,0 +1,22 @@
+{
+  "priority": 20,
+  "precheck": "<path-to-orca-setup>/bin/net-gate <code-host>",
+  "deliver": {
+    "automation": "<automation-id>",
+    "inbox": "memory/slack-review-inbox.jsonl",
+    "delaySeconds": 15
+  },
+  "sources": {
+    "slack": {
+      "question": "Does it ask the owner to review a merge request, or remind them of a review?"
+    },
+    "jira": {
+      "question": "Does a person (not a bot) ask the owner to review someone else's merge request or remind them of a review, or hand someone else's ticket to them in code review? Bot comments that link a merge request, and anything about the owner's own merge requests or tickets, are no.",
+      "prefilter": "review|revi[zd]\\w*|\\bMR\\b|merge request|!\\d+",
+      "deliver": {
+        "automation": "<jira-automation-id>",
+        "inbox": "memory/jira-inbox.jsonl"
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "priority": 90,
+  "deliver": {
+    "automation": "<automation-id>",
+    "inbox": "memory/slack-inbox.jsonl",
+    "delaySeconds": 120
+  },
+  "sources": {
+    "slack": {
+      "question": "Is it URGENT for the owner personally? Yes only when a DM (why=dm), a message mentioning them (<@<your-slack-user-id>>, <your-name>) or a reply in their thread (why=thread) reports something broken or blocked right now (production problem, failing release or deploy, customers affected), or explicitly asks them for something urgent or blocking (urgent, ASAP, blocking, release waits). Ordinary questions, chat, FYI and banter are no.",
+      "reasons": ["dm", "mention", "thread"]
+    },
+    "mail": {
+      "question": "Does it need the owner or their ticket bookkeeping? Yes when it is urgent (an incident or production problem, customers affected, or a person explicitly asking for something urgent or blocking: urgent, ASAP, deadline today), or when it shows that a <PROJECT> ticket now waits on a person or an event (a decision, a review, a deploy). Calendar invites, access mails, FYI, newsletters, ordinary questions and robot notices are no.",
+      "deliver": {
+        "automation": "<mail-automation-id>",
+        "inbox": "memory/mail-inbox.jsonl"
+      }
+    }
+  }
+}
